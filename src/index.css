@@ -1,0 +1,173 @@
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+input, select, textarea, button { font-family: inherit; }
+
+/* ─── Buttons ─────────────────────────────────── */
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 0.5px solid #ddd;
+  background: #fff;
+  color: #1a1a1a;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all .15s;
+}
+.btn:hover { background: #f5f5f5; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: #185FA5; color: #E6F1FB; border-color: #185FA5; }
+.btn-primary:hover { background: #0C447C; }
+.btn-danger { background: #FCEBEB; color: #A32D2D; border-color: #F09595; }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+
+/* ─── Inputs ──────────────────────────────────── */
+input[type=text],
+input[type=password],
+input[type=number],
+select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0.5px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 14px;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: #378ADD;
+  box-shadow: 0 0 0 2px rgba(55,138,221,.2);
+}
+input:disabled { background: #f5f5f5; color: #999; }
+
+/* ─── Card ────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 0.5px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+/* ─── Badges ──────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.badge-blue  { background: #E6F1FB; color: #185FA5; }
+.badge-green { background: #EAF3DE; color: #3B6D11; }
+.badge-red   { background: #FCEBEB; color: #A32D2D; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  background: #f5f5f5;
+  color: #666;
+}
+
+/* ─── Sidebar ─────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background: #fff;
+  border-right: 0.5px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 2px;
+  transition: all .15s;
+}
+.nav-item:hover { background: #f5f5f5; color: #1a1a1a; }
+.nav-item.active { background: #E6F1FB; color: #185FA5; font-weight: 500; }
+.nav-item i { font-size: 18px; }
+
+/* ─── Main content ────────────────────────────── */
+.main {
+  margin-left: 220px;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+/* ─── Table ───────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  border-bottom: 0.5px solid #e5e5e5;
+}
+td { padding: 10px 12px; border-bottom: 0.5px solid #e5e5e5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+
+/* ─── Modal ───────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  border: 0.5px solid #e5e5e5;
+  padding: 1.5rem;
+  width: 440px;
+  max-width: 90vw;
+}
+
+/* ─── Form ────────────────────────────────────── */
+.form-group { margin-bottom: 1rem; }
+.form-label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #666; }
+
+/* ─── Toast ───────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 200;
+  animation: slideIn .2s ease;
+}
+.toast-success { background: #EAF3DE; color: #3B6D11; border: 0.5px solid #639922; }
+.toast-error   { background: #FCEBEB; color: #A32D2D; border: 0.5px solid #E24B4A; }
+
+@keyframes slideIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
