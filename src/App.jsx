@@ -34,6 +34,7 @@ function Layout() {
 
 export default function App() {
   const { accessToken } = useAuthStore();
+   console.log('accessToken:', accessToken) // ← เพิ่ม
 
   return (
     <LangProvider>

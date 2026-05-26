@@ -1,19 +1,25 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
 import { decodeToken } from '../auth/auth';
 
 const initialState = {
   accessToken:  '',
   refreshToken: '',
-  user: null, // { username, name, role }
+  user: null,
 };
+
+// ถ้ารันใน Cypress ใช้ localStorage, production ใช้ sessionStorage
+const storage = createJSONStorage(() =>
+  typeof window !== 'undefined' && window.Cypress
+    ? localStorage
+    : sessionStorage
+)
 
 const useAuthStore = create(
   persist(
     (set) => ({
       ...initialState,
 
-      // Actions
       setTokens: (accessToken, refreshToken) => {
         const payload = decodeToken(accessToken);
         set({
@@ -30,12 +36,8 @@ const useAuthStore = create(
       clearAuth: () => set(initialState),
     }),
     {
-      name:    'auth-store',
-      storage: {
-        getItem:    (key) => sessionStorage.getItem(key),
-        setItem:    (key, val) => sessionStorage.setItem(key, val),
-        removeItem: (key) => sessionStorage.removeItem(key),
-      },
+      name: 'auth-store',
+      storage,
     }
   )
 );
