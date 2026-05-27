@@ -8,13 +8,6 @@ const initialState = {
   user: null,
 };
 
-// ถ้ารันใน Cypress ใช้ localStorage, production ใช้ sessionStorage
-const storage = createJSONStorage(() =>
-  typeof window !== 'undefined' && window.Cypress
-    ? localStorage
-    : sessionStorage
-)
-
 const useAuthStore = create(
   persist(
     (set) => ({
@@ -36,8 +29,8 @@ const useAuthStore = create(
       clearAuth: () => set(initialState),
     }),
     {
-      name: 'auth-store',
-      storage,
+      name:    'auth-store',
+      storage: createJSONStorage(() => sessionStorage), // ← sessionStorage ตรงๆ
     }
   )
 );
